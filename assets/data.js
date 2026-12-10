@@ -1,0 +1,90 @@
+// Avatar volunteers example data. The station, robots, pilot, requests and log are examples.
+// Real quotes live in research.js (generated from the research data).
+window.AV = {
+  station: 'Example station, Qianhai seafront',
+  pilot: {name: 'Lin', district: 'Longgang', languages: ['Mandarin', 'Cantonese', 'English'], since: 'February 2027 (first round)'},
+  districts: ['Bao’an', 'Dapeng', 'Futian', 'Guangming', 'Longgang', 'Longhua', 'Luohu', 'Nanshan', 'Pingshan', 'Qianhai', 'Yantian'],
+  categories: [
+    {id: 'language', text: 'Language, dialect or accent'},
+    {id: 'question', text: 'A question it wasn’t set up for'},
+    {id: 'hands', text: 'Needed hands or physical help'},
+    {id: 'crowd', text: 'Crowd or safety'},
+    {id: 'emergency', text: 'Emergency that needed staff'},
+    {id: 'other', text: 'Something else'}
+  ],
+  robots: [
+    {id: 'qh-01', ref: 'QH-01', name: 'Greeter', type: 'Humanoid, 1.3 metres', place: 'Entrance of the volunteer station', hours: '10:00 to 18:00',
+      can: ['Greets visitors in Mandarin and English', 'Answers set questions about the station, toilets and opening hours', 'Points the way to the bus stop and the metro'],
+      cant: ['Understand Cantonese or strong accents', 'Answer questions it wasn’t set up for', 'Pick anything up or hold anyone']},
+    {id: 'qh-02', ref: 'QH-02', name: 'Guide', type: 'Wheeled, with a screen', place: 'Seafront path, by the ferry signs', hours: '10:00 to 18:00',
+      can: ['Walks visitors to the ferry pier, toilets and first aid point', 'Shows maps and bus times on its screen', 'Speaks Mandarin and English'],
+      cant: ['Answer questions outside its map and timetable', 'Find its way when the path is blocked', 'Help someone who is unwell']},
+    {id: 'qh-03', ref: 'QH-03', name: 'Photo spot', type: 'Humanoid, 1.3 metres', place: 'Seafront lawn', hours: '10:00 to 18:00',
+      can: ['Poses for photos', 'Waves, dances and shakes hands', 'Tells visitors about the seafront in Mandarin'],
+      cant: ['Hold a phone or camera', 'Answer questions about anything else', 'Keep its balance if pushed']},
+    {id: 'qh-04', ref: 'QH-04', name: 'Children’s corner', type: 'Humanoid, 1.0 metre', place: 'Play area next to the station', hours: '10:00 to 17:00',
+      can: ['Plays simple games with children', 'Sings and dances', 'Stops moving when someone comes too close'],
+      cant: ['Move safely in a crowd', 'Tell when a child is lost or upset', 'Answer parents’ questions']}
+  ],
+  // Help requests waiting when the shift starts. wait = seconds already waiting.
+  requests: [
+    {id: 'r1', robot: 'qh-01', wait: 74, what: 'Older visitor speaking Cantonese', cat: 'language',
+      visitor: '(In Cantonese) Which bus do I take to the hospital in Nanshan?',
+      tried: '“Sorry, I didn’t understand. Please say that again.” Three times.',
+      log: 'speech_not_understood x3 · language guess: Cantonese · confidence 0.22',
+      replies: ['(In Cantonese) Take the bus from the stop on your left. I’ll show the number on my screen.', '(In Cantonese) Wait here a moment. I’ll ask a station volunteer to walk you to the stop.'],
+      after: '(In Cantonese) Thank you, that’s much easier.'},
+    {id: 'r2', robot: 'qh-02', wait: 58, what: 'Parent looking for a baby-changing room', cat: 'question',
+      visitor: 'Is there somewhere to change a nappy near here?',
+      tried: '“The nearest toilets are 80 metres east.”',
+      log: 'no_match: “change a nappy” · nearest answer: toilets · confidence 0.31',
+      replies: ['The accessible toilet next to the first aid point has a changing table. Follow me, I’ll take you there.', 'There’s a changing table inside the station building, on the ground floor. I’ll show you on my screen.'],
+      after: 'Great, thank you.'},
+    {id: 'r3', robot: 'qh-03', wait: 41, what: 'Family asking it to take their photo', cat: 'hands',
+      visitor: 'Can you hold our phone and take a picture of all of us?',
+      tried: 'Raised its arm, then stopped: “I can’t do that.”',
+      log: 'grasp_request: phone · hands not rated for objects · action refused',
+      replies: ['I’m sorry, my hands can’t hold phones safely. I’ll call a station volunteer to take your photo, and I’ll pose with you.', 'I can’t hold your phone, but stand on the white line and I’ll pose with you while one of you takes the picture.'],
+      after: 'Okay! Everyone, look at the robot.'},
+    {id: 'r4', robot: 'qh-04', wait: 33, what: 'Children crowding round it; it has stopped', cat: 'crowd',
+      visitor: '(Several children talking at once, pushing to touch it.)',
+      tried: 'Stopped moving and said: “Please step back.” Nobody did.',
+      log: 'proximity_stop · 9 people within 50 cm · resumed: no',
+      replies: ['Hello everyone! Let’s play a game: whoever takes one big step back first gets the next high five.', 'Hello! I’ll dance again when everyone is standing behind the yellow line.'],
+      after: '(The children step back and line up.)'},
+    {id: 'r5', robot: 'qh-01', wait: 19, what: 'A child says they can’t find their mum', cat: 'emergency', escalate: true,
+      visitor: 'I can’t find my mum.',
+      tried: '“Please contact the station staff.”',
+      log: 'keywords: lost, mum · safety rule: call a person',
+      replies: ['Hello, I’m Lin. You did the right thing coming to me. Stay right here with me, and someone from the station is coming to help you find your mum. What’s her name?'],
+      after: 'Her name is Xiaoyan. She was at the ice-cream shop.'},
+    {id: 'r6', robot: 'qh-02', wait: 8, what: 'Visitor asking question after question', cat: 'question',
+      visitor: 'How much is parking? When is the last ferry? Where’s the nearest pharmacy? Can I bring my dog on the ferry?',
+      tried: 'Answered the ferry question. Said “I don’t know” to the other three.',
+      log: 'answered 1 of 4 · no_match: parking, pharmacy, dogs',
+      replies: ['Parking is in the car park behind the station. The nearest pharmacy is two streets inland, and I’ll show you on my screen. Dogs can go on the ferry in a carrier.', 'Let me check those for you. The last ferry is on my screen now. For parking and the pharmacy, the station volunteers at the desk can help.'],
+      after: 'Thanks, that’s everything.'}
+  ],
+  // Example log for the week before, at the example station.
+  week: [
+    {day: 'Monday', time: '10:42', robot: 'qh-02', what: 'Visitor asked where to buy ferry tickets online', cat: 'question'},
+    {day: 'Monday', time: '15:10', robot: 'qh-01', what: 'Older visitor spoke Teochew; robot didn’t understand', cat: 'language'},
+    {day: 'Tuesday', time: '11:25', robot: 'qh-03', what: 'Asked to hold a baby for a photo', cat: 'hands'},
+    {day: 'Wednesday', time: '14:05', robot: 'qh-04', what: 'School group surrounded it; it stopped', cat: 'crowd'},
+    {day: 'Wednesday', time: '16:40', robot: 'qh-01', what: 'Visitor asked about lost property', cat: 'question'},
+    {day: 'Thursday', time: '10:15', robot: 'qh-02', what: 'Path blocked by a delivery cart; robot stopped', cat: 'other'},
+    {day: 'Thursday', time: '13:30', robot: 'qh-01', what: 'Visitor spoke Cantonese with a strong accent', cat: 'language'},
+    {day: 'Friday', time: '17:20', robot: 'qh-04', what: 'Child said they felt sick', cat: 'emergency'},
+    {day: 'Saturday', time: '11:05', robot: 'qh-02', what: 'Visitor asked if the beach was safe for swimming today', cat: 'question'},
+    {day: 'Saturday', time: '12:50', robot: 'qh-03', what: 'Visitor wanted it to carry a bag', cat: 'hands'},
+    {day: 'Saturday', time: '15:35', robot: 'qh-01', what: 'Wheelchair user asked for the step-free route to the pier', cat: 'question'},
+    {day: 'Sunday', time: '14:20', robot: 'qh-04', what: 'Crowd of children at a birthday party', cat: 'crowd'}
+  ],
+  sessions: [
+    {value: '2027-01-09 10:00', text: 'Saturday 9 January 2027, 10:00 to 12:00', hint: 'Online'},
+    {value: '2027-01-13 19:00', text: 'Wednesday 13 January 2027, 19:00 to 21:00', hint: 'Online'},
+    {value: '2027-01-16 14:00', text: 'Saturday 16 January 2027, 14:00 to 16:00', hint: 'Online, with a sign language interpreter'},
+    {value: '2027-01-23 10:00', text: 'Saturday 23 January 2027, 10:00 to 12:00', hint: 'In person at the example station. Step-free access.'}
+  ],
+  shifts: ['Weekday mornings, 10:00 to 12:00', 'Weekday afternoons, 14:00 to 16:00', 'Weekday late afternoons, 16:00 to 18:00', 'Weekend mornings, 10:00 to 12:00', 'Weekend afternoons, 14:00 to 16:00']
+};

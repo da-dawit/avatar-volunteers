@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import quote %}
+{% set title = 'What robots learned this week' %}
+{% block before %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="index.html">Avatar volunteers</a></li>
+    <li class="govuk-breadcrumbs__list-item">Hand-over log</li>
+  </ol>
+</nav>
+{% endblock %}
+{% block main %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">What robots learned this week</h1>
+    <p class="govuk-body-l">Every time a volunteer takes over, they say why the robot got stuck. That label goes to the robot’s maker as a lesson. It’s how a robot learns the public place it couldn’t handle.</p>
+    <div class="govuk-inset-text">This is an example week at an example station. Rows marked “You” are hand-overs you did in the <a class="govuk-link" href="console.html">pilot console</a> on this device.</div>
+
+    <h2 class="govuk-heading-l">Hand-overs by reason</h2>
+    <div id="by-reason"></div>
+  </div>
+</div>
+
+<h2 class="govuk-heading-l">Every hand-over</h2>
+<div id="log"></div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-l">How a hand-over becomes a lesson</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>The volunteer hands back and says why the robot got stuck.</li>
+      <li>The moment is sent to the robot’s maker: what the visitor said, what the robot tried, and what the volunteer did. Faces are blurred.</li>
+      <li>The maker trains the robot on these moments.</li>
+      <li>When the same thing happens again and the robot copes on its own, the lesson counts as learned. Each week we publish how many hand-overs each robot needed, so you can see if it is getting better.</li>
+    </ol>
+
+    <h2 class="govuk-heading-l">Why this matters</h2>
+    <p class="govuk-body">Robot makers already know that real public places are where robots fail, and that failures are what they learn from.</p>
+    {{ quote('i39', 'l') }}
+    {{ quote('i27', 'm') }}
+    <p class="govuk-body">Today those failures are handled by an operator hidden nearby, and the public never sees them. With Avatar volunteers, the person who helps is named, the failure is recorded, and the count is public.</p>
+    <p class="govuk-body"><a class="govuk-link" href="{{ site.sister.url }}">Hire-a-Robot</a> could use these counts too, so residents choosing a robot for a job can see how often it needs a person.</p>
+  </div>
+</div>
+{% endblock %}

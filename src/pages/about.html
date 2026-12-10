@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import quote %}
+{% set title = 'About this prototype' %}
+{% block before %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="index.html">Avatar volunteers</a></li>
+    <li class="govuk-breadcrumbs__list-item">About this prototype</li>
+  </ol>
+</nav>
+{% endblock %}
+{% block main %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">About this prototype</h1>
+    <p class="govuk-body-l">Avatar volunteers is a student project from the Taejae University civic course, “Showcase to Social Infrastructure”, run with Shenzhen University. It asks why Shenzhen’s public humanoid robots stay demonstrations instead of becoming services people rely on.</p>
+
+    <h2 class="govuk-heading-m">The problem it answers</h2>
+    <p class="govuk-body">Public robots can’t cope with the unexpected. In a fixed scene they work; in a real square, station or service hall they meet questions, accents, crowds and children they weren’t built for.</p>
+    {{ quote('i03', 'm') }}
+    <p class="govuk-body">So most public robots still have a person behind them, out of sight, with a remote control. Visitors who notice feel tricked, and the public never learns how often the robot needed help, or whether it is getting better.</p>
+    {{ quote('i30', 'm') }}
+    <p class="govuk-body">Avatar volunteers makes that person visible and turns the job into volunteering people can do from home. Every take-over is labelled, so the robot learns the place it couldn’t handle. It builds on the <a class="govuk-link" href="https://dawn2021.orylab.com/en/" rel="noopener">DAWN Avatar Robot Café</a> in Tokyo, where people who find it hard to go out have piloted OriHime robots from home since 2021.</p>
+
+    <h2 class="govuk-heading-m">What is real and what is an example</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>Real:</strong> every quote, with its source; the count of {{ research.p2 }} of {{ research.total }} comments about robots failing, frightening people or being secretly controlled; the DAWN Avatar Robot Café.</li>
+      <li><strong>Examples:</strong> the station, the robots, the volunteer Lin, the help requests, the hand-over log, the reference numbers and the dates. No real venue or volunteer organisation is taking part.</li>
+      <li><strong>Your data:</strong> what you enter is saved only in this browser. Nothing is sent anywhere. Use “Clear what I entered” at the bottom of any page to remove it.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m" id="sources">Sources</h2>
+    <p class="govuk-body">We collected 106 public online comments (Hupu, V2EX, Wenxuecity, YouTube and news comment sections) and 50 quotes from published interviews and news reports (including Beijing Daily, CCTV, Xinhua, Yicai, Southern+, China Newsweek and Jiemian). We translated them into English and removed usernames. Each quote on this site links to its original where one is online.</p>
+    <p class="govuk-body">We picked out key phrases with KeyBERT, grouped phrases with the same meaning with Sentence-BERT (all-mpnet-base-v2), and checked the results against our hand coding.</p>
+    <p class="govuk-body">On the café: <a class="govuk-link" href="https://dawn2021.orylab.com/en/" rel="noopener">DAWN Avatar Robot Café</a> (OryLab) and <a class="govuk-link" href="https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-785" rel="noopener">Tokyo Updates, Tokyo Metropolitan Government</a>.</p>
+
+    <h2 class="govuk-heading-m">How it’s built</h2>
+    <p class="govuk-body">The pages use <a class="govuk-link" href="https://github.com/alphagov/govuk-frontend">GOV.UK Frontend</a>, the open-source code behind UK government services (MIT licence). Their structure follows <a class="govuk-link" href="https://github.com/DFE-Digital/apply-for-teacher-training">Apply for teacher training</a>, the Department for Education’s open-source admissions service: start page, task list, check your answers and confirmation. We removed all GOV.UK branding and use Arial. The code is on <a class="govuk-link" href="{{ site.repo }}">GitHub</a>.</p>
+    <p class="govuk-body">Try it in two windows: open a <a class="govuk-link" href="robot.html?id=qh-01">robot’s page</a> in one and the <a class="govuk-link" href="console.html">pilot console</a> in the other. When you ask for a person on the robot, the request appears in the console.</p>
+
+    <h2 class="govuk-heading-m">Related</h2>
+    <p class="govuk-body"><a class="govuk-link" href="{{ site.sister.url }}">Hire-a-Robot</a> answers the first problem we found: robots are given jobs nobody asked for. Residents post the jobs they need, and robots apply next to simpler machines and people.</p>
+  </div>
+</div>
+{% endblock %}

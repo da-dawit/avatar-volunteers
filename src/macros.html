@@ -1,0 +1,7 @@
+{% macro quote(id, size='m') %}
+{% set v = q[id] %}
+<figure class="site-quote site-quote--{{ size }}">
+  <blockquote class="site-quote__text">“{{ v.text }}”</blockquote>
+  <figcaption class="site-quote__who">{{ v.who }}{% if v.outlet %}, {{ v.outlet }}{% endif %}{% if v.date %}, {{ v.date | nicedate }}{% endif %}{% if v.url %}. <a class="govuk-link" href="{{ v.url }}" rel="noopener">Original, in Chinese</a>{% endif %}</figcaption>
+</figure>
+{% endmacro %}

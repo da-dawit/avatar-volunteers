@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import quote %}
+{% set title = 'Use volunteer pilots for your robots' %}
+{% block before %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="index.html">Avatar volunteers</a></li>
+    <li class="govuk-breadcrumbs__list-item">For stations and venues</li>
+  </ol>
+</nav>
+{% endblock %}
+{% block main %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-xl">For stations and venues</span>
+    <h1 class="govuk-heading-xl">Use volunteer pilots for your robots</h1>
+    <p class="govuk-body-l">If your robots need a person standing beside them, a trained volunteer at home can do that job instead, for several robots at once. Visitors see who is helping, and every time a robot gets stuck becomes a lesson for its maker.</p>
+
+    <h2 class="govuk-heading-m">Why venues use pilots</h2>
+    <p class="govuk-body">Public robots today usually come with their own operator.</p>
+    {{ quote('i19', 'm') }}
+    {{ quote('c075', 's') }}
+    <p class="govuk-body">Visitors notice the hidden operator, and it costs them trust. With volunteer pilots, the person helping the robot is named on its screen, and one volunteer can look after up to 4 robots because the robots only ask for help when they’re stuck.</p>
+
+    <h2 class="govuk-heading-m">What you agree to</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Show the volunteer’s first name and district on the robot’s screen while they help.</li>
+      <li>Put an “Ask for a person” button and a code on every robot, so visitors can see who is helping.</li>
+      <li>Publish how many hand-overs each robot needs, every week.</li>
+      <li>Pay the agreed allowance for every shift a volunteer does, and lend equipment to volunteers who need it.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m">What you get</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Volunteers trained on your station before their first shift.</li>
+      <li>A weekly hand-over log: every time a robot got stuck, why, and what the volunteer did. You can send it to your robot’s maker.</li>
+      <li>Staff who no longer have to stand beside each robot. They are called only when a volunteer needs them, for example for a lost child.</li>
+    </ul>
+
+    <a href="request.html" role="button" draggable="false" class="govuk-button govuk-button--start">
+      Request pilots
+      <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg>
+    </a>
+    <p class="govuk-body">It takes about 5 minutes. We’ll call you to agree the details.</p>
+  </div>
+  <div class="govuk-grid-column-one-third">
+    <aside class="site-aside">
+      <h2 class="govuk-heading-s">See how it works</h2>
+      <ul class="govuk-list govuk-body-s">
+        <li><a class="govuk-link" href="robot.html?id=qh-01">What visitors see on a robot</a></li>
+        <li><a class="govuk-link" href="console.html">The pilot console</a></li>
+        <li><a class="govuk-link" href="handovers.html">An example hand-over log</a></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+{% endblock %}

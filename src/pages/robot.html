@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% set title = 'Find a robot' %}
+{% block before %}
+<nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="index.html">Avatar volunteers</a></li>
+    <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href="robot.html">Find a robot</a></li>
+    <li class="govuk-breadcrumbs__list-item" id="crumb-title">All robots</li>
+  </ol>
+</nav>
+{% endblock %}
+{% block main %}
+<div id="robot"><p class="govuk-body">Loading…</p></div>
+{% endblock %}
